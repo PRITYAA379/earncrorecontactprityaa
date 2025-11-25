@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="mr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>2025 संपण्यापूर्वी बना करोडपती | आर्थिक स्वातंत्र्याचा मार्ग</title>
+    <meta name="description" content="2025 संपण्यापूर्वी करोडपती बनण्यासाठी एक व्यावहारिक रोडमॅप.">
+    
+    <!-- Google Fonts: Noto Sans Devanagari for Marathi support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        wealth: {
+                            800: '#064e3b', // Deep emerald
+                            900: '#022c22',
+                        }
+                    },
+                    screens: {
+                        'xs': '375px', // Improved breakpoint for small mobiles
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom styles for smooth animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Glassmorphism for header */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        @supports (-webkit-backdrop-filter: none) {
+            .glass-nav {
+                background: rgba(255, 255, 255, 0.85);
+                -webkit-backdrop-filter: blur(12px);
+            }
+        }
+        
+        /* Better touch area for inputs on mobile */
+        textarea, input {
+            font-size: 16px !important; /* Prevents iOS zoom on focus */
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50 selection:bg-gold-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer select-none" onclick="window.scrollTo(0,0)">
+                    <div class="w-9 h-9 md:w-10 md:h-10 bg-wealth-800 rounded-lg flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-chart-line text-lg md:text-xl"></i>
+                    </div>
+                    <span class="font-bold text-lg md:text-xl tracking-tight text-wealth-900 leading-none">Wealth<br><span class="text-gold-600 text-sm">2025</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#intro" class="text-gray-600 hover:text-wealth-800 font-medium transition hover:border-b-2 border-gold-500 pb-1">प्रस्तावना</a>
+                    <a href="#roadmap" class="text-gray-600 hover:text-wealth-800 font-medium transition hover:border-b-2 border-gold-500 pb-1">रोडमॅप</a>
+                    <a href="#reflection" class="text-gray-600 hover:text-wealth-800 font-medium transition hover:border-b-2 border-gold-500 pb-1">चिंतन</a>
+                    <!-- Updated WhatsApp Link -->
+                    <a href="https://wa.me/919372035409?text=नमस्कार,%20मला%20Wealth%202025%20मोहिमेबद्दल%20अधिक%20जाणून%20घ्यायचे%20आहे." target="_blank" class="bg-wealth-800 hover:bg-wealth-900 text-white px-6 py-2.5 rounded-full font-semibold shadow-lg transition transform hover:scale-105 active:scale-95">
+                        प्रवास सुरू करा
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-3 -mr-2 rounded-md text-gray-600 hover:text-wealth-800 hover:bg-gray-100 focus:outline-none transition active:bg-gray-200">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100 absolute w-full shadow-2xl transition-all duration-300 ease-in-out origin-top max-h-[80vh] overflow-y-auto">
+            <div class="px-4 pt-4 pb-8 space-y-3">
+                <a href="#intro" class="mobile-link block px-4 py-4 rounded-xl text-lg font-semibold text-gray-700 hover:text-wealth-800 hover:bg-gold-50 transition border-l-4 border-transparent hover:border-gold-500 shadow-sm bg-white">
+                    <i class="fa-solid fa-book-open w-8 text-gold-600"></i> प्रस्तावना
+                </a>
+                <a href="#roadmap" class="mobile-link block px-4 py-4 rounded-xl text-lg font-semibold text-gray-700 hover:text-wealth-800 hover:bg-gold-50 transition border-l-4 border-transparent hover:border-gold-500 shadow-sm bg-white">
+                    <i class="fa-solid fa-map-location-dot w-8 text-gold-600"></i> रोडमॅप
+                </a>
+                <a href="#reflection" class="mobile-link block px-4 py-4 rounded-xl text-lg font-semibold text-gray-700 hover:text-wealth-800 hover:bg-gold-50 transition border-l-4 border-transparent hover:border-gold-500 shadow-sm bg-white">
+                    <i class="fa-solid fa-brain w-8 text-gold-600"></i> चिंतन
+                </a>
+                <div class="pt-6 mt-4 border-t border-gray-200">
+                    <!-- Updated WhatsApp Link -->
+                    <a href="https://wa.me/919372035409?text=नमस्कार,%20मला%20Wealth%202025%20मोहिमेबद्दल%20अधिक%20जाणून%20घ्यायचे%20आहे." target="_blank" class="w-full bg-wealth-800 text-white px-4 py-4 rounded-xl font-bold text-lg shadow-lg active:bg-wealth-900 active:scale-[0.98] transition-transform flex justify-center items-center gap-3">
+                        <span>प्रवास सुरू करा</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-wealth-900 pt-28 pb-16 md:pt-40 md:pb-24 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://picsum.photos/1920/1080?random=1" alt="Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-wealth-900 via-wealth-900/80 to-wealth-900 mix-blend-multiply"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-gold-500/10 text-gold-400 text-xs md:text-sm font-bold mb-6 border border-gold-500/30 animate-pulse mx-auto shadow-[0_0_10px_rgba(251,191,36,0.2)]">
+                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                MISSION 2025
+            </div>
+            
+            <h1 class="text-3xl xs:text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight md:leading-tight tracking-tight">
+                2025 संपण्यापूर्वी <br class="hidden sm:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-yellow-300 to-gold-500 filter drop-shadow-lg block mt-2 sm:inline py-1">बना करोडपती</span>
+            </h1>
+            
+            <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-gray-300 leading-relaxed px-4">
+                स्वप्न पाहणाऱ्यांसाठी नाही, तर ते सत्यात उतरवणाऱ्यांसाठी एक <span class="text-white font-semibold border-b-2 border-gold-500/50 pb-0.5">व्यावहारिक रोडमॅप</span>.
+            </p>
+            
+            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4 px-4 w-full sm:w-auto mx-auto">
+                <a href="#intro" class="w-full sm:w-auto px-8 py-4 border border-transparent text-base md:text-lg font-bold rounded-xl text-wealth-900 bg-white hover:bg-gray-100 transition shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-2xl active:scale-95 flex items-center justify-center gap-2">
+                    <span>अधिक वाचा</span>
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </a>
+                <a href="#roadmap" class="w-full sm:w-auto px-8 py-4 border border-white/20 text-base md:text-lg font-bold rounded-xl text-white bg-white/10 hover:bg-white/20 backdrop-blur-sm transition active:scale-95 flex items-center justify-center">
+                    रोडमॅप पहा
+                </a>
+            </div>
+        </div>
+
+        <!-- Decorative wave at bottom -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none rotate-180">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[40px] md:h-[60px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-white"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Introduction Section -->
+    <section id="intro" class="py-12 md:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="fade-in-up">
+                <div class="border-l-[6px] border-gold-500 pl-4 md:pl-6 mb-8 md:mb-10 bg-gold-50/50 py-5 pr-4 rounded-r-xl">
+                    <p class="text-lg md:text-3xl font-semibold text-gray-800 italic leading-relaxed">
+                        "वाह! आपण हे पुस्तक उचलले आहे, याचा अर्थ तुमच्या मनात एक ठिणगी आहे."
+                    </p>
+                </div>
+                
+                <!-- Text alignment optimized for mobile (left) and desktop (justify) -->
+                <div class="prose prose-base md:prose-lg lg:prose-xl text-gray-600 leading-relaxed text-left md:text-justify mx-auto">
+                    <p class="mb-6">
+                        एक अशी आकांक्षा आहे जी तुम्हाला सामान्य आयुष्याच्या पलीकडे घेऊन जाऊ इच्छिते. <strong class="text-wealth-900 bg-yellow-100 px-1 rounded">2025 संपण्यापूर्वी बना करोडपती...</strong> हे वाक्य ऐकल्यावर तुमच्या मनात पहिला विचार कोणता आला? उत्साह? की थोडीशी शंका? कदाचित दोन्ही. आणि हे अगदी स्वाभाविक आहे.
+                    </p>
+                    <p class="mb-6">
+                        आपण एका अशा युगात जगत आहोत जिथे माहितीचा महापूर आहे, पण योग्य मार्गदर्शनाचा दुष्काळ आहे. सोशल मीडियावर झटपट श्रीमंतीच्या कथा रोज झळकत असतात, पण त्यामागील कठोर परिश्रम, अचूक रणनीती आणि अपयशाच्या कथा क्वचितच समोर येतात. म्हणूनच, हे केवळ स्वप्न दाखवणारे एक साधन नाही, तर ते स्वप्न वास्तवात आणण्यासाठी लागणारा एक <span class="bg-yellow-50 text-wealth-900 font-bold border-b-2 border-gold-300">प्रामाणिक आणि व्यावहारिक रोडमॅप</span> आहे.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center mt-12 md:mt-16 fade-in-up">
+                <div class="relative h-56 xs:h-64 md:h-80 rounded-2xl overflow-hidden shadow-xl group order-1 md:order-1">
+                    <img src="https://picsum.photos/600/400?random=2" alt="Ambition" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+                        <p class="text-white font-bold text-lg border-l-4 border-gold-500 pl-3">असाधारण ध्येय, असाधारण प्रयत्न</p>
+                    </div>
+                </div>
+                <div class="text-gray-600 leading-relaxed text-left md:text-justify order-2 md:order-2">
+                    <h3 class="text-2xl font-bold text-wealth-900 mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-bullseye text-gold-500 text-3xl"></i>
+                        ध्येय महत्त्वाकांक्षी का?
+                    </h3>
+                    <p>
+                        "2025 संपण्यापूर्वी बना करोडपती"—हे ध्येय मुद्दामच इतके महत्त्वाकांक्षी ठेवले आहे. कारण सामान्य ध्येये सामान्य प्रयत्न निर्माण करतात. पण जेव्हा ध्येय असाधारण असते, तेव्हा ते आपल्याला आपल्या कम्फर्ट झोनच्या बाहेर ढकलते. हा केवळ पैशांचा खेळ नाही; हा तुमच्या क्षमतेचा, तुमच्या शिस्तीचा आणि तुमच्या मानसिकतेचा कस पाहणारा एक प्रवास आहे.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section (Key Pillars) -->
+    <section id="roadmap" class="py-12 md:py-24 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-16 fade-in-up">
+                <span class="text-gold-600 font-bold tracking-wider text-sm uppercase mb-2 block">Blueprint</span>
+                <h2 class="text-2xl md:text-4xl font-bold text-wealth-900 mb-4">या प्रवासात आपण काय पाहणार आहोत?</h2>
+                <div class="w-16 md:w-20 h-1.5 bg-gold-500 mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto text-base md:text-lg">तुमच्या आर्थिक स्वातंत्र्याची ब्लूप्रिंट खालील 5 स्तंभांवर आधारित आहे:</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-xl transition duration-300 border-t-4 border-wealth-800 fade-in-up active:scale-[0.99]">
+                    <div class="w-14 h-14 bg-wealth-50 rounded-2xl rotate-3 flex items-center justify-center mb-4 md:mb-6 text-wealth-800 shadow-sm">
+                        <i class="fa-solid fa-brain text-2xl -rotate-3"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 md:mb-3">1. मानसिकतेची पुनर्रचना</h3>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                        आपण सुरुवात पैशांनी नाही, तर विचारांनी करणार आहोत. करोडपती मानसिकता सामान्य मानसिकतेपेक्षा वेगळी कशी असते? यशासाठी आवश्यक असलेला मानसिक पाया कसा रचायचा.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-xl transition duration-300 border-t-4 border-gold-500 fade-in-up active:scale-[0.99]" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-yellow-50 rounded-2xl -rotate-2 flex items-center justify-center mb-4 md:mb-6 text-gold-600 shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass-chart text-2xl rotate-2"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 md:mb-3">2. वास्तवाचा आरसा</h3>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                        तुमची सध्याची आर्थिक स्थिती काय आहे? मालमत्ता, देणी आणि उत्पन्नाचा प्रामाणिक ताळेबंद मांडल्याशिवाय भविष्याचा नकाशा बनवता येत नाही.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-xl transition duration-300 border-t-4 border-wealth-800 fade-in-up active:scale-[0.99]" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-wealth-50 rounded-2xl rotate-1 flex items-center justify-center mb-4 md:mb-6 text-wealth-800 shadow-sm">
+                        <i class="fa-solid fa-money-bill-trend-up text-2xl -rotate-1"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 md:mb-3">3. उत्पन्नाचे महामार्ग</h3>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                        सक्रिय (Active) आणि निष्क्रिय (Passive) कमाईचे मार्ग. झोपेत असतानाही पैसे कसे काम करतात, आणि उत्पन्नाचे अनेक स्रोत कसे तयार करायचे याचे धडे.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-xl transition duration-300 border-t-4 border-gold-500 fade-in-up active:scale-[0.99]" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-yellow-50 rounded-2xl rotate-2 flex items-center justify-center mb-4 md:mb-6 text-gold-600 shadow-sm">
+                        <i class="fa-solid fa-seedling text-2xl -rotate-2"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 md:mb-3">4. गुंतवणुकीचे विज्ञान</h3>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                        केवळ बचतीने कोणी करोडपती होत नाही. शेअर बाजार, म्युच्युअल फंड, आणि रिअल इस्टेटमधील विज्ञानासह चक्रवाढ व्याजाची (Compounding) शक्ती समजून घेऊ.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-xl transition duration-300 border-t-4 border-wealth-800 md:col-span-2 lg:col-span-1 fade-in-up active:scale-[0.99]" style="transition-delay: 400ms;">
+                    <div class="w-14 h-14 bg-wealth-50 rounded-2xl -rotate-3 flex items-center justify-center mb-4 md:mb-6 text-wealth-800 shadow-sm">
+                        <i class="fa-solid fa-hourglass-half text-2xl rotate-3"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 md:mb-3">5. वेळेचे गणित</h3>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                        2025 ची अंतिम मुदत जवळ आहे. या कमी वेळेचा फायदा घेऊन, गुंतवणूक आणि बचत धोरणांमध्ये योग्य बदल करून जास्तीत जास्त वाढ कशी साधायची?
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reality Check / Warning Section -->
+    <section class="py-14 md:py-20 bg-wealth-900 text-white relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-gold-500 opacity-10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-wealth-700 opacity-20 blur-3xl"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 fade-in-up">
+            <div class="inline-block p-4 rounded-full bg-wealth-800/50 mb-6 ring-1 ring-gold-500/30">
+                <i class="fa-solid fa-triangle-exclamation text-gold-500 text-3xl md:text-4xl animate-pulse"></i>
+            </div>
+            <h2 class="text-2xl md:text-4xl font-bold mb-6 md:mb-8 leading-tight">ही कोणतीही "झटपट श्रीमंत व्हा" योजना नाही</h2>
+            <p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8 px-2">
+                "यासाठी तुम्हाला त्याग करावा लागेल, शिस्त पाळावी लागेल आणि कदाचित काही कठीण निर्णयही घ्यावे लागतील. तशा 'जादुई' योजना अस्तित्वातच नसतात. पण मी तुम्हाला एक सिद्ध, विचारपूर्वक तयार केलेला मार्ग नक्कीच दाखवेन."
+            </p>
+            <p class="text-base md:text-lg font-semibold text-gold-400 border-t border-white/10 pt-6 inline-block px-4">
+                हा प्रवास तुम्हाला केवळ आर्थिक स्वातंत्र्यच देणार नाही, तर एक सक्षम व्यक्ती म्हणून घडवेल.
+            </p>
+        </div>
+    </section>
+
+    <!-- Reflection Section (Interactive) -->
+    <section id="reflection" class="py-12 md:py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-12 fade-in-up">
+                <h2 class="text-2xl md:text-4xl font-bold text-gray-900">चिंतन प्रश्न (Reflection)</h2>
+                <p class="mt-4 text-gray-600">स्वतःला ओळखा, कारण खरी सुरुवात तिथूनच होते.</p>
+            </div>
+
+            <div class="space-y-6 md:space-y-8">
+                <!-- Question 1 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 md:p-8 fade-in-up group hover:border-gold-400 transition-colors shadow-sm">
+                    <div class="flex flex-row items-start gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 bg-wealth-800 text-white rounded-full flex items-center justify-center font-bold shadow-md text-lg">1</span>
+                        <div class="w-full">
+                            <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-2 leading-tight">"2025 संपण्यापूर्वी बना करोडपती" हे ध्येय वाचल्यावर तुमच्या मनात आलेला पहिला विचार कोणता?</h3>
+                            <p class="text-sm text-gray-500 mb-4">तो तुम्हाला उत्साहित करतो की घाबरवतो?</p>
+                            <textarea class="w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-400 focus:border-transparent outline-none transition text-gray-700 bg-white shadow-inner appearance-none" rows="3" placeholder="तुमचे उत्तर येथे लिहा... (स्वतःसाठी)"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 md:p-8 fade-in-up group hover:border-gold-400 transition-colors shadow-sm">
+                    <div class="flex flex-row items-start gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 bg-wealth-800 text-white rounded-full flex items-center justify-center font-bold shadow-md text-lg">2</span>
+                        <div class="w-full">
+                            <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-2 leading-tight">तुम्ही आर्थिक ध्येयांपासून दूर का राहिला आहात?</h3>
+                            <p class="text-sm text-gray-500 mb-4">तुमच्या मार्गात आलेला सर्वात मोठा अडथळा कोणता होता?</p>
+                            <textarea class="w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-400 focus:border-transparent outline-none transition text-gray-700 bg-white shadow-inner appearance-none" rows="3" placeholder="चिंतन करा..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 md:p-8 fade-in-up group hover:border-gold-400 transition-colors shadow-sm">
+                    <div class="flex flex-row items-start gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 bg-wealth-800 text-white rounded-full flex items-center justify-center font-bold shadow-md text-lg">3</span>
+                        <div class="w-full">
+                            <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-2 leading-tight">कोणता एक मोठा बदल करण्यास तुम्ही तयार आहात?</h3>
+                            <p class="text-sm text-gray-500 mb-4">हे असाधारण ध्येय गाठण्यासाठी तुमच्या सवयींमध्ये काय बदल करावा लागेल?</p>
+                            <textarea class="w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-400 focus:border-transparent outline-none transition text-gray-700 bg-white shadow-inner appearance-none" rows="3" placeholder="तुमचा संकल्प..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 md:mt-16 text-center fade-in-up pb-8">
+                <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-6">तयार आहात?</h3>
+                <p class="text-gray-600 mb-8 max-w-2xl mx-auto text-base md:text-lg px-2">
+                    जर तुमचे उत्तर 'हो' असेल, तर चला, पुढचे पान उलटा आणि अशक्य वाटणाऱ्या या ध्येयाला शक्यतेच्या चौकटीत बसवूया.
+                </p>
+                <!-- Updated WhatsApp Link -->
+                <a href="https://wa.me/919372035409?text=नमस्कार,%20मला%20Wealth%202025%20मोहिमेबद्दल%20अधिक%20जाणून%20घ्यायचे%20आहे." target="_blank" class="w-full sm:w-auto bg-gradient-to-r from-wealth-800 to-wealth-900 text-white px-8 md:px-12 py-4 rounded-xl font-bold shadow-xl hover:shadow-2xl hover:from-wealth-900 hover:to-black transform hover:-translate-y-1 active:translate-y-0 active:scale-95 transition duration-300 flex items-center justify-center mx-auto gap-3 group">
+                    <span>आत्ताच सुरुवात करा</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10 md:py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gray-800 rounded flex items-center justify-center text-gold-500">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">Wealth 2025</span>
+                </div>
+                <div class="text-sm text-center md:text-right">
+                    <p class="mb-2">&copy; 2023-2025 Wealth Roadmap. All rights reserved.</p>
+                    <p class="text-xs text-gray-600">Designed for Financial Freedom.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle with Animation
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            // Change icon
+            const icon = btn.querySelector('i');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                const icon = btn.querySelector('i');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Intersection Observer for Fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar shadow on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
